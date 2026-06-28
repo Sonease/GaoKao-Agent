@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "gaokao-risk-check"
+  short_description: "高考志愿规划——方案风险审查。逐项执行风险检查清单，生成决策对比矩阵和行动清单。"
+  default_prompt: "使用 $gaokao-risk-check 处理高考志愿规划相关任务。"
+
+policy:
+  allow_implicit_invocation: true

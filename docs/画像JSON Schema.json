@@ -1,0 +1,317 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "高考志愿规划——考生画像",
+  "description": "用于高考志愿规划 Skill 的输入数据结构",
+  "type": "object",
+  "required": ["basic", "academic", "english_ability", "budget", "city_preference", "interest", "major_cognition", "path_preference", "risk"],
+  "properties": {
+    "basic": {
+      "type": "object",
+      "description": "高考基本信息",
+      "required": ["province", "year", "category", "primary_subject", "secondary_subjects"],
+      "properties": {
+        "province": {
+          "type": "string",
+          "description": "高考省份",
+          "examples": ["湖南省", "广东省"]
+        },
+        "year": {
+          "type": "integer",
+          "description": "高考年份",
+          "examples": [2026]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["物理类", "历史类"],
+          "description": "选科类别"
+        },
+        "primary_subject": {
+          "type": "string",
+          "enum": ["物理", "历史"],
+          "description": "首选科目"
+        },
+        "secondary_subjects": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["化学", "生物", "地理", "政治"] },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "再选科目（2门）",
+          "examples": [["化学", "生物"]]
+        },
+        "score": {
+          "type": ["integer", "null"],
+          "description": "高考分数，未出分填null",
+          "examples": [590, null]
+        },
+        "rank": {
+          "type": ["integer", "null"],
+          "description": "全省排位/位次，未出分填null",
+          "examples": [15000, null]
+        },
+        "rank_range": {
+          "type": ["object", "null"],
+          "description": "预估位次区间，仅未出分时填写",
+          "properties": {
+            "low": { "type": "integer", "description": "预估低位次" },
+            "high": { "type": "integer", "description": "预估高位次" }
+          }
+        }
+      }
+    },
+    "academic": {
+      "type": "object",
+      "description": "各科成绩",
+      "required": ["chinese", "math", "english"],
+      "properties": {
+        "chinese": {
+          "type": "object",
+          "properties": {
+            "score": { "type": ["integer", "null"], "description": "分数（满分150）" },
+            "level": { "type": "string", "enum": ["强", "中", "弱"], "description": "自评等级" }
+          }
+        },
+        "math": {
+          "type": "object",
+          "properties": {
+            "score": { "type": ["integer", "null"], "description": "分数（满分150）" },
+            "level": { "type": "string", "enum": ["强", "中", "弱"] }
+          }
+        },
+        "english": {
+          "type": "object",
+          "properties": {
+            "score": { "type": ["integer", "null"], "description": "分数（满分150）" },
+            "level": { "type": "string", "enum": ["强", "中", "弱"] }
+          }
+        },
+        "primary_subject_score": {
+          "type": "object",
+          "description": "首选科目成绩",
+          "properties": {
+            "name": { "type": "string" },
+            "score": { "type": ["integer", "null"], "description": "分数（满分100）" },
+            "level": { "type": "string", "enum": ["强", "中", "弱"] },
+            "note": { "type": "string", "description": "补充说明，如年级前10%" }
+          }
+        },
+        "secondary1": {
+          "type": "object",
+          "description": "再选科目1成绩",
+          "properties": {
+            "name": { "type": "string" },
+            "score": { "type": ["integer", "null"] },
+            "level": { "type": "string", "enum": ["强", "中", "弱"] },
+            "note": { "type": "string" }
+          }
+        },
+        "secondary2": {
+          "type": "object",
+          "description": "再选科目2成绩",
+          "properties": {
+            "name": { "type": "string" },
+            "score": { "type": ["integer", "null"] },
+            "level": { "type": "string", "enum": ["强", "中", "弱"] },
+            "note": { "type": "string" }
+          }
+        }
+      }
+    },
+    "english_ability": {
+      "type": "object",
+      "description": "英语实际应用水平",
+      "required": ["read_original", "daily_conversation"],
+      "properties": {
+        "read_original": {
+          "type": "string",
+          "enum": ["能流畅阅读", "勉强能看懂大意", "比较吃力", "完全看不懂"],
+          "description": "能否流畅阅读英文文章/教材"
+        },
+        "daily_conversation": {
+          "type": "string",
+          "enum": ["能流利交流", "能说简单句子", "只会说几个词", "基本不能"],
+          "description": "能否用英语进行日常对话"
+        },
+        "ielts_toefl": {
+          "type": "string",
+          "description": "雅思/托福成绩或备考状态",
+          "examples": ["无", "雅思6.0", "正在备考，计划8月考"]
+        },
+        "exam_vs_real": {
+          "type": "string",
+          "enum": ["差不多", "真实阅读明显更难", "只能做考试题看不懂原文"],
+          "description": "高考英语阅读vs真实英文阅读的差距"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "description": "家庭预算",
+      "required": ["range_key"],
+      "properties": {
+        "range_key": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D", "E"],
+          "description": "预算区间编号：A=<15万, B=15-25万, C=25-45万, D=45-80万, E=>80万"
+        },
+        "range_text": {
+          "type": "string",
+          "description": "预算区间文字描述",
+          "examples": ["25-45万"]
+        },
+        "note": {
+          "type": "string",
+          "description": "补充说明"
+        }
+      }
+    },
+    "city_preference": {
+      "type": "object",
+      "description": "城市偏好",
+      "properties": {
+        "must_stay_province": { "type": "boolean" },
+        "prefer_tier1": { "type": "boolean", "description": "可以去一线城市" },
+        "ok_new_tier1": { "type": "boolean", "description": "新一线城市也行" },
+        "no_preference": { "type": "boolean" },
+        "excluded_regions": { "type": "string", "description": "明确不想去的地区" },
+        "other": { "type": "string" }
+      }
+    },
+    "interest": {
+      "type": "object",
+      "description": "兴趣与能力倾向",
+      "required": ["enjoy", "procrastinate", "ideal_workday", "work_style"],
+      "properties": {
+        "enjoy": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 3,
+          "description": "做起来不觉得累甚至享受的事情"
+        },
+        "procrastinate": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 2,
+          "description": "明明应该做但就是拖着不想做的事"
+        },
+        "ideal_workday": {
+          "type": "string",
+          "description": "理想工作日的状态"
+        },
+        "work_style": {
+          "type": "string",
+          "enum": ["偏人", "偏物/数据/系统", "混合偏人", "混合偏物", "不确定"],
+          "description": "工作方式偏好"
+        },
+        "work_style_ratio": {
+          "type": "string",
+          "description": "混合型的人:物比例，如3:7",
+          "examples": ["3:7", "5:5", "7:3"]
+        }
+      }
+    },
+    "major_cognition": {
+      "type": "object",
+      "description": "专业认知",
+      "required": ["interested", "excluded", "hot_vs_cold"],
+      "properties": {
+        "interested": {
+          "type": "string",
+          "description": "有兴趣的专业方向，不了解就写不了解"
+        },
+        "interested_detail": {
+          "type": "string",
+          "description": "对该专业的了解程度"
+        },
+        "excluded": {
+          "type": "string",
+          "description": "绝对不考虑的方向，没有就写无"
+        },
+        "excluded_reason": {
+          "type": "string",
+          "description": "不考虑的原因"
+        },
+        "hot_vs_cold": {
+          "type": "string",
+          "enum": ["追热门", "想差异化", "适合就行", "冷热看实际", "其他"],
+          "description": "对热门/冷门专业的态度"
+        },
+        "hot_vs_cold_note": {
+          "type": "string",
+          "description": "其他想法补充"
+        }
+      }
+    },
+    "path_preference": {
+      "type": "object",
+      "description": "路径偏好",
+      "required": ["sino_foreign", "study_abroad", "curved_path"],
+      "properties": {
+        "sino_foreign": {
+          "type": "object",
+          "properties": {
+            "accept_english": {
+              "type": "string",
+              "enum": ["能接受", "能接受但有压力", "不能接受"],
+              "description": "能否接受全英文授课"
+            },
+            "mode_preference": {
+              "type": "string",
+              "enum": ["4+0", "3+1", "2+2", "无偏好"],
+              "description": "培养模式偏好"
+            },
+            "plan_dual_degree_master": {
+              "type": "string",
+              "enum": ["是", "可能", "否"],
+              "description": "是否计划拿双学位后申海外硕"
+            },
+            "note": { "type": "string" }
+          }
+        },
+        "study_abroad": {
+          "type": "object",
+          "properties": {
+            "country_preference": {
+              "type": "string",
+              "description": "目标国家偏好，没概念就写没概念"
+            },
+            "know_foundation": {
+              "type": "string",
+              "enum": ["了解", "听说过但不清楚", "完全不了解"],
+              "description": "是否了解预科/国际大一等过渡路径"
+            }
+          }
+        },
+        "curved_path": {
+          "type": "string",
+          "enum": ["考虑", "不考虑", "没想过需要更多信息"],
+          "description": "是否考虑国内本科→海外硕"
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "description": "风险与底线",
+      "required": ["unacceptable", "parents_attitude"],
+      "properties": {
+        "unacceptable": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "最不能接受的大学体验"
+        },
+        "unacceptable_other": {
+          "type": "string",
+          "description": "其他不能接受的"
+        },
+        "parents_attitude": {
+          "type": "string",
+          "enum": ["完全尊重", "有倾向但让我做主", "有明确要求"],
+          "description": "父母态度"
+        },
+        "parents_attitude_detail": {
+          "type": "string",
+          "description": "父母的倾向或要求详情"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "gaokao-zhiyuan"
+  short_description: "高考志愿规划编排入口——依次调用6个子Skill完成从画像解析到报告生成的全流程"
+  default_prompt: "使用 $gaokao-zhiyuan 处理高考志愿规划相关任务。"
+
+policy:
+  allow_implicit_invocation: true

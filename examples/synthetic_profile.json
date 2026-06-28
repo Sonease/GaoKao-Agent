@@ -1,0 +1,92 @@
+{
+  "basic": {
+    "province": "广东省",
+    "year": 2026,
+    "category": "物理类",
+    "primary_subject": "物理",
+    "secondary_subjects": ["化学", "生物"],
+    "score": 555,
+    "rank": 85000,
+    "rank_note": "合成样例数据，仅用于测试",
+    "rank_range": {
+      "low": 83000,
+      "high": 87000
+    }
+  },
+  "academic": {
+    "chinese": {"score": 105, "level": "中"},
+    "math": {"score": 118, "level": "中上"},
+    "english": {"score": 120, "level": "中上"},
+    "primary_subject_score": {
+      "name": "物理",
+      "score": 82,
+      "level": "强",
+      "note": "合成样例"
+    },
+    "secondary1": {
+      "name": "化学",
+      "score": 78,
+      "level": "中上",
+      "note": "合成样例"
+    },
+    "secondary2": {
+      "name": "生物",
+      "score": 80,
+      "level": "中上",
+      "note": "合成样例"
+    }
+  },
+  "english_ability": {
+    "read_original": "能看懂基础材料",
+    "daily_conversation": "能进行简单交流",
+    "ielts_toefl": "无",
+    "exam_vs_real": "真实英文阅读略难"
+  },
+  "budget": {
+    "range_key": "C",
+    "range_text": "25-45万",
+    "note": "合成样例"
+  },
+  "city_preference": {
+    "must_stay_province": false,
+    "prefer_tier1": false,
+    "ok_new_tier1": true,
+    "no_preference": true,
+    "excluded_regions": "",
+    "other": ""
+  },
+  "interest": {
+    "enjoy": ["拆解问题", "动手实现"],
+    "procrastinate": ["长篇写作", "高频社交"],
+    "ideal_workday": "上午学习理论，下午做项目",
+    "work_style": "偏理工",
+    "work_style_ratio": "2:8"
+  },
+  "major_cognition": {
+    "interested": "计算机、电子信息、自动化",
+    "interested_detail": "合成样例",
+    "excluded": "医学、师范",
+    "excluded_reason": "合成样例偏好",
+    "hot_vs_cold": "看就业和课程匹配",
+    "hot_vs_cold_note": ""
+  },
+  "path_preference": {
+    "sino_foreign": {
+      "accept_english": "能接受",
+      "mode_preference": "无偏好",
+      "plan_dual_degree_master": "都可以考虑",
+      "note": ""
+    },
+    "study_abroad": {
+      "country_preference": "暂无明确偏好",
+      "know_foundation": "不了解"
+    },
+    "curved_path": "考虑"
+  },
+  "risk": {
+    "unacceptable": ["专业完全不匹配"],
+    "unacceptable_other": "",
+    "parents_attitude": "尊重考生意愿",
+    "parents_attitude_detail": ""
+  }
+}

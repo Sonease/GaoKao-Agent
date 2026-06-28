@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "gaokao-report"
+  short_description: "高考志愿规划——报告生成。汇总数据来源索引，按模板输出完整推荐报告。"
+  default_prompt: "使用 $gaokao-report 处理高考志愿规划相关任务。"
+
+policy:
+  allow_implicit_invocation: true

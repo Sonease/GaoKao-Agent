@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "gaokao-match"
+  short_description: "高考志愿规划——院校专业组匹配。根据画像数据执行排位密度判断、三年投档线查询和冲稳保专业组推荐。"
+  default_prompt: "使用 $gaokao-match 处理高考志愿规划相关任务。"
+
+policy:
+  allow_implicit_invocation: true

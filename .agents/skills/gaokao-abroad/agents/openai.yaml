@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "gaokao-abroad"
+  short_description: ""
+  default_prompt: "使用 $gaokao-abroad 处理高考志愿规划相关任务。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "gaokao-sino-foreign"
+  short_description: "高考志愿规划——中外合作办学推荐。分计划内统招和计划外自主招生两条线，匹配排位+预算+英语。"
+  default_prompt: "使用 $gaokao-sino-foreign 处理高考志愿规划相关任务。"
+
+policy:
+  allow_implicit_invocation: true

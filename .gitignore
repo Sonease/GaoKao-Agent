@@ -1,0 +1,55 @@
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local logs and temp files
+*.log
+*.tmp
+*.bak
+.codex-log/
+
+# Local databases and raw data
+*.sqlite
+*.sqlite3
+*.db
+gaokao-data-service/data/*
+!gaokao-data-service/data/README.md
+
+# Candidate profiles and generated reports
+考生画像_*.json
+志愿推荐报告_*
+docs/考生画像_*.json
+docs/志愿推荐报告_*
+reports/
+
+# Office/PDF source artifacts
+*.doc
+*.docx
+*.pdf
+
+# Qt / IDE generated files
+*.pro.user
+Makefile
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+moc_predefs.h
+
+# Fonts and local binary assets that need separate redistribution review
+*.ttf
+*.ttc
+
+# Nested repositories
+.git/
+*/.git/

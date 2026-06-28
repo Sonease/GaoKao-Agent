@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "gaokao-profile"
+  short_description: "高考志愿规划——考生画像解析。支持 JSON 和 Markdown 采集表两种输入模式，自动完成字段提取、校验和画像摘要生成。"
+  default_prompt: "使用 $gaokao-profile 处理高考志愿规划相关任务。"
+
+policy:
+  allow_implicit_invocation: true
